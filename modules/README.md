@@ -13,8 +13,9 @@ and calls a module once per item.
 
 The modules sit in this directory and every layer sources them by relative path
 (`../../../modules/<name>`), so a clone of the repository is everything a run
-needs. They are the same modules [Cloudflare Landing Zones](https://github.com/itsharryshelton/CloudflareLandingZone)
-publishes as versioned repositories; here there is nothing to publish and no
+needs. They are the same modules [Cloudflare Landing Zones](https://github.com/CloudflareLandingZone/cflz-management)
+publishes as [versioned repositories](https://github.com/orgs/CloudflareLandingZone/repositories)
+and on the Terraform Registry; here there is nothing to publish and no
 tag to pin.
 
 This file covers what every module has in common. There is deliberately no

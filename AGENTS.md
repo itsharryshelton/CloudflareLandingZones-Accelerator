@@ -11,7 +11,7 @@ Cloudflare Landing Zones - Accelerator: a single-use Terraform baseline for one 
 - Specific Constraints: *To be Edited* (e.g., PCI-DSS, strict egress controls)
 
 # Code Repositories & State
-- Upstream Base: https://github.com/itsharryshelton/CloudflareLandingZone
+- Upstream Base: https://github.com/CloudflareLandingZone/cflz-management (layers and pipelines); modules: https://github.com/orgs/CloudflareLandingZone/repositories
 - Local Module Path: ./modules
 - Modules live in this repository and are sourced by layers through relative paths. There are no module repositories and no tags to pin.
 - State is local: one `terraform.tfstate` per layer, inside `deployment/layers/<layer>/`. It is gitignored and holds secrets.
