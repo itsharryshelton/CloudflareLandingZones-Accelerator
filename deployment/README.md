@@ -3,7 +3,7 @@
 Everything you run and everything you edit lives here. The modules under [../modules/](../modules/) stay agnostic: flat arguments, real IDs, one resource group each, no knowledge of accounts, keys or profiles. A deployment is configured entirely in the `.tfvars` files under `config/`. You should not need to edit a `.tf` file, and a change to one belongs in a pull request to this repository rather than in one customer's copy - see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 > [!IMPORTANT]
-> The Accelerator deploys a baseline once, from your own machine, into one account. It is not a way to keep managing Cloudflare with Terraform - see [When the project is finished](../README.md#when-the-project-is-finished). For that, use [Cloudflare Landing Zones](https://github.com/itsharryshelton/CloudflareLandingZone), which adds the pipeline, the remote state and the per-layer tokens this repository deliberately leaves out.
+> The Accelerator deploys a baseline once, from your own machine, into one account. It is not a way to keep managing Cloudflare with Terraform - see [When the project is finished](../README.md#when-the-project-is-finished). For that, use [Cloudflare Landing Zones](https://github.com/CloudflareLandingZone/cflz-management), which adds the pipeline, the remote state and the per-layer tokens this repository deliberately leaves out.
 
 ## Directory Structure
 
@@ -174,7 +174,7 @@ After the zones they name exist
 
 **DNS separated from Zone lifecycle.** Zone lifecycle management (creation, rate plan subscription, TLS minimum versions, and security level) is separated from DNS record management, so a record change cannot trigger zone-level recreation or setting drift.
 
-One thing the split does not give you here is separation of credentials. Every layer runs on the same Global API Key or token, so nothing but the state boundary stands between a layer and the rest of the account. Where that separation matters, it is what [CFLZ](https://github.com/itsharryshelton/CloudflareLandingZone) is for.
+One thing the split does not give you here is separation of credentials. Every layer runs on the same Global API Key or token, so nothing but the state boundary stands between a layer and the rest of the account. Where that separation matters, it is what [CFLZ](https://github.com/CloudflareLandingZone/cflz-management) is for.
 
 ## Layers do not read each other's state
 
@@ -1732,7 +1732,7 @@ A gateway ID is unique per account, so applying against one created in the dashb
 
 There is one `config/` directory and it describes one account. The Accelerator has no notion of a second: each layer keeps a single state file, so pointing the same clone at another account would have Terraform plan to move the first account's baseline rather than build a new one.
 
-For another customer, or another account of the same customer, use a fresh clone with its own config and its own state. If the accounts need to be managed together, over time, that is what [Cloudflare Landing Zones](https://github.com/itsharryshelton/CloudflareLandingZone) is built for: one config tree and one set of scoped credentials per account, behind a pipeline.
+For another customer, or another account of the same customer, use a fresh clone with its own config and its own state. If the accounts need to be managed together, over time, that is what [Cloudflare Landing Zones](https://github.com/CloudflareLandingZone/cflz-management) is built for: one config tree and one set of scoped credentials per account, behind a pipeline.
 
 ## Adding a new product layer
 

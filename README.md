@@ -2,16 +2,16 @@
 
 Deploy a known-good Cloudflare baseline into one account, from your own machine, in an afternoon - Gateway policies, Access applications, device posture, WAF rules, DNS and the rest - then hand the account over and carry on in the dashboard.
 
-The Accelerator is the [Cloudflare Landing Zones (CFLZ)](https://github.com/itsharryshelton/CloudflareLandingZone) modules and layers with the platform around them taken away: no pipeline, no remote state, no token per layer. What is left is the part that speeds up a delivery project.
+The Accelerator is the [Cloudflare Landing Zones (CFLZ)](https://github.com/CloudflareLandingZone/cflz-management) modules and layers with the platform around them taken away: no pipeline, no remote state, no token per layer. What is left is the part that speeds up a delivery project.
 
 > [!IMPORTANT]
 > **This repository is designed to be used once.** It builds the baseline and then gets out of the way. It is not a way to manage Cloudflare with Terraform: there is no drift detection, no approval gate, no shared state and no separation of duties, and the first dashboard edit after handover makes the Terraform here out of date.
 >
-> If you want Terraform to keep owning the configuration - GitOps, reviewed plans, least-privilege tokens, more than one account - use the full [Cloudflare Landing Zones](https://github.com/itsharryshelton/CloudflareLandingZone) repository instead. It is built for exactly that.
+> If you want Terraform to keep owning the configuration - GitOps, reviewed plans, least-privilege tokens, more than one account - use the full [Cloudflare Landing Zones](https://github.com/CloudflareLandingZone/cflz-management) repository instead. It is built for exactly that.
 
 ## Accelerator or CFLZ?
 
-| | Accelerator (this repository) | [CFLZ](https://github.com/itsharryshelton/CloudflareLandingZone) |
+| | Accelerator (this repository) | [CFLZ](https://github.com/CloudflareLandingZone/cflz-management) |
 |---|---|---|
 | Purpose | Stand up a baseline during a project, then stop | Run Cloudflare as code, indefinitely |
 | Who runs Terraform | You, on your machine | GitHub Actions, after a reviewed plan |
@@ -170,7 +170,7 @@ The baseline is deployed and the customer is taking over in the dashboard. Close
 5. **Clear the credential**: close the shell, or unset `CLOUDFLARE_API_KEY`, `CLOUDFLARE_EMAIL` and every `TF_VAR_*`. Roll the Global API Key if it was created for the project, and remove the project user if there was one.
 6. **Tell the customer what was built and how.** Nothing in the account marks a resource as Terraform-managed, because after handover none is: everything here is edited in the dashboard like any other resource. Resources tagged by `scripts/resource-tags.sh` carry `layer = <layer>`, which records where they came from and nothing more.
 
-If, at this point, the answer to "who changes this next?" is "we would like it to stay in code", that is the moment to move to [CFLZ](https://github.com/itsharryshelton/CloudflareLandingZone) rather than to keep running the Accelerator.
+If, at this point, the answer to "who changes this next?" is "we would like it to stay in code", that is the moment to move to [CFLZ](https://github.com/CloudflareLandingZone/cflz-management) rather than to keep running the Accelerator.
 
 ## Repository structure
 
@@ -198,13 +198,13 @@ If, at this point, the answer to "who changes this next?" is "we would like it t
 | [deployment/layers/workers/migrations/README.md](deployment/layers/workers/migrations/README.md) | D1 schema migrations: naming, and how they are applied |
 | [deployment/layers/workers/data/kv/README.md](deployment/layers/workers/data/kv/README.md) | KV data: what Terraform owns, and bulk datasets loaded after apply |
 | [deployment/layers/origin_pulls/ca/README.md](deployment/layers/origin_pulls/ca/README.md) | The vendored Cloudflare Origin Pull CA, and refreshing it |
-| [CFLZ Wiki](https://github.com/itsharryshelton/CloudflareLandingZone/wiki) | Task guides written for CFLZ: adding a zone, a record, a WAF rule. The `.tfvars` syntax is the same here; the paths are `deployment/config/` rather than `deployment/accounts/<account>/`, and there is no pipeline |
+| [CFLZ Wiki](https://github.com/CloudflareLandingZone/cflz-management/wiki) | Task guides written for CFLZ: adding a zone, a record, a WAF rule. The `.tfvars` syntax is the same here; the paths are `deployment/config/` rather than `deployment/accounts/<account>/`, and there is no pipeline |
 
 > ## A Note on Feature Coverage & Maintenance
 > This project gives you a solid starting point for a Cloudflare baseline, but it doesn't cover every single Cloudflare feature out of the box. You may find that a specific deployment needs a `.tf` file tweaking to add a variable or support another resource.
 >
 > While core capabilities are tested, I can't test every edge case or keep up with every provider update instantly. If you hit a gap, find a bug, or want to add a feature, please check out [`CONTRIBUTING.md`](CONTRIBUTING.md) and submit a Pull Request!
-> The Terraform here follows [CFLZ](https://github.com/itsharryshelton/CloudflareLandingZone), which is where the modules and layers are developed. I do not have a timeline for features, I add when I have the time or think needs adding next; any requests please submit.
+> The Terraform here follows [CFLZ](https://github.com/CloudflareLandingZone/cflz-management): its layers are developed in `cflz-management`, and its modules each in their own [`terraform-cloudflare-lz-*` repository](https://github.com/orgs/CloudflareLandingZone/repositories). I do not have a timeline for features, I add when I have the time or think needs adding next; any requests please submit.
 
 ## Licence
 

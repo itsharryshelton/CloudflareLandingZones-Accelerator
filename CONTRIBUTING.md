@@ -6,14 +6,14 @@ should not need to touch a `.tf` file at all.
 
 ## Where a change belongs
 
-The Accelerator is [Cloudflare Landing Zones](https://github.com/itsharryshelton/CloudflareLandingZone)
+The Accelerator is [Cloudflare Landing Zones](https://github.com/CloudflareLandingZone/cflz-management)
 with the pipeline, the remote state and the per-layer tokens removed. The
 modules and the layers are the same Terraform in both.
 
 | Change | Where |
 |---|---|
 | A customer's domains, policies, rules, origins | `deployment/config/`, in your own private copy. Not a contribution |
-| Module logic, layer wiring, variable schemas, the WAF catalogue | Here - and say in the pull request whether it applies to CFLZ too, because it usually does |
+| Module logic, layer wiring, variable schemas, the WAF catalogue | Here - and say in the pull request whether it applies to CFLZ too, because it usually does. In CFLZ, module logic goes to the module's own `terraform-cloudflare-lz-*` repository and layer wiring to `cflz-management` |
 | The wrapper and the post-apply scripts under `scripts/` | Here |
 | Pipelines, remote state, token scoping, more than one account | CFLZ. They are out of scope here on purpose |
 
